@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ROS2 Semantic Analyzer Result",
+  "type": "object",
+  "required": ["nodes", "callbacks", "callbackgroups", "executors", "spins"],
+  "additionalProperties": false,
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {"file": {"type": "string"}, "line": {"type": "integer", "minimum": 0}},
+      "required": ["file", "line"]
+    },
+    "nullableId": {"type": ["string", "null"]},
+    "node": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "type", "file", "line"],
+      "properties": {"id":{"type":"string"},"name":{"type":"string"},"type":{"type":"string"},"file":{"type":"string"},"line":{"type":"integer","minimum":0}}
+    },
+    "callback": {
+      "type":"object","additionalProperties":false,
+      "required":["id","kind","function","node","callbackgroup","file","line"],
+      "properties":{"id":{"type":"string"},"kind":{"type":"string"},"function":{"$ref":"#/$defs/nullableId"},"node":{"$ref":"#/$defs/nullableId"},"callbackgroup":{"$ref":"#/$defs/nullableId"},"file":{"type":"string"},"line":{"type":"integer","minimum":0}}
+    },
+    "callbackgroup": {
+      "type":"object","additionalProperties":false,
+      "required":["id","type","node","implicit","file","line"],
+      "properties":{"id":{"type":"string"},"type":{"type":"string"},"node":{"$ref":"#/$defs/nullableId"},"implicit":{"type":"boolean"},"file":{"type":"string"},"line":{"type":"integer","minimum":0}}
+    },
+    "executor": {
+      "type":"object","additionalProperties":false,
+      "required":["id","type","nodes","callbackgroups","file","line"],
+      "properties":{"id":{"type":"string"},"type":{"type":"string"},"nodes":{"type":"array","items":{"type":"string"},"uniqueItems":true},"callbackgroups":{"type":"array","items":{"type":"string"},"uniqueItems":true},"file":{"type":"string"},"line":{"type":"integer","minimum":0}}
+    },
+    "spin": {
+      "type":"object","additionalProperties":false,
+      "required":["id","kind","executor","node","file","line"],
+      "properties":{"id":{"type":"string"},"kind":{"enum":["free","member"]},"executor":{"$ref":"#/$defs/nullableId"},"node":{"$ref":"#/$defs/nullableId"},"file":{"type":"string"},"line":{"type":"integer","minimum":0}}
+    }
+  },
+  "properties": {
+    "nodes": {"type": "array", "items": {"$ref":"#/$defs/node"}},
+    "callbacks": {"type": "array", "items": {"$ref":"#/$defs/callback"}},
+    "callbackgroups": {"type": "array", "items": {"$ref":"#/$defs/callbackgroup"}},
+    "executors": {"type": "array", "items": {"$ref":"#/$defs/executor"}},
+    "spins": {"type": "array", "items": {"$ref":"#/$defs/spin"}}
+  }
+}

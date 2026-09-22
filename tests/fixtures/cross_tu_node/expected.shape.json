@@ -1,0 +1,8 @@
+{
+  "exact_counts": {"nodes": 1, "callbacks": 1, "callbackgroups": 1, "executors": 1, "spins": 1},
+  "nodes": [{"name": "MyNode", "type": "demo::MyNode", "file": "include/my_node.hpp"}],
+  "callbacks": [{"kind": "subscription", "node_name": "MyNode", "function_resolved": true}],
+  "callbackgroups": [{"type": "MutuallyExclusive", "implicit": true, "node_name": "MyNode"}],
+  "executors": [{"type": "rclcpp::executors::SingleThreadedExecutor", "node_names": ["MyNode"]}],
+  "spins": [{"kind": "member", "executor_type": "rclcpp::executors::SingleThreadedExecutor"}]
+}

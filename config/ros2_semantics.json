@@ -1,0 +1,38 @@
+{
+  "node_types": ["rclcpp::Node", "rclcpp_lifecycle::LifecycleNode"],
+  "callback_group_factory": {
+    "qualified_name": "rclcpp::Node::create_callback_group",
+    "group_type_arg": 0
+  },
+  "callback_factories": [
+    {
+      "qualified_name": "rclcpp::Node::create_subscription",
+      "kind": "subscription",
+      "callback_arg": 2,
+      "options_arg": 3,
+      "callback_group_field": "callback_group"
+    },
+    {
+      "qualified_name": "rclcpp::Node::create_wall_timer",
+      "kind": "timer",
+      "callback_arg": 1,
+      "callback_group_arg": 2
+    }
+  ],
+  "executor_types": [
+    "rclcpp::executors::SingleThreadedExecutor",
+    "rclcpp::executors::MultiThreadedExecutor"
+  ],
+  "spin_apis": ["rclcpp::spin", "rclcpp::spin_some"],
+  "executor_add_node_apis": [
+    "rclcpp::Executor::add_node"
+  ],
+  "executor_add_callback_group_apis": [
+    "rclcpp::Executor::add_callback_group"
+  ],
+  "executor_spin_apis": [
+    "rclcpp::Executor::spin",
+    "rclcpp::Executor::spin_some",
+    "rclcpp::Executor::spin_once"
+  ]
+}

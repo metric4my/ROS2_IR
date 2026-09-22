@@ -1,0 +1,1 @@
+{"exact_counts":{"nodes":1,"callbacks":0,"callbackgroups":0,"executors":0,"spins":1},"nodes":[{"name":"SharedNode","type":"SharedNode","file":"include/shared_node.hpp"}],"callbacks":[],"callbackgroups":[],"executors":[],"spins":[{"kind":"free","executor_null":true,"node_name":"SharedNode"}]}

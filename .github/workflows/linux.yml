@@ -1,0 +1,22 @@
+name: linux
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container: ros:humble-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: apt-get update && apt-get install -y cmake ninja-build clang-14 llvm-14-dev libclang-14-dev python3
+      - name: Configure
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          cmake -S . -B build -G Ninja -DROS2SA_BUILD_INTEGRATION_TESTS=ON -DLLVM_DIR=/usr/lib/llvm-14/lib/cmake/llvm -DClang_DIR=/usr/lib/llvm-14/lib/cmake/clang
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          ctest --test-dir build --output-on-failure
